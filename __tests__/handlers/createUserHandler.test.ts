@@ -18,7 +18,7 @@ jest.mock('../../src/infrastructure/CognitoClientRepository', () => ({
 
 // Now import the handler
 import { ValidationError } from '../../src/domain/CustomErrors';
-import { createUserHandler } from '../../src/handlers/createUserHandler';
+import { createUserHandler } from '../../src/infrastructure/handlers/createUserHandler';
 
 describe('createUserHandler', () => {
   beforeEach(() => {
@@ -39,7 +39,7 @@ describe('createUserHandler', () => {
       stageVariables: null,
       requestContext: {} as any,
       resource: '',
-    }) as APIGatewayProxyEvent;
+    } as APIGatewayProxyEvent);
 
   const createMockContext = (): Context =>
     ({
@@ -55,7 +55,7 @@ describe('createUserHandler', () => {
       done: () => {},
       fail: () => {},
       succeed: () => {},
-    }) as Context;
+    } as Context);
 
   it('should successfully create user with all parameters', async () => {
     const requestBody = JSON.stringify({

@@ -18,7 +18,7 @@ jest.mock('../../src/infrastructure/CognitoClientRepository', () => ({
 
 // Now import the handler
 import { AuthenticationError, ValidationError } from '../../src/domain/CustomErrors';
-import { authHandler } from '../../src/handlers/authHandler';
+import { authHandler } from '../../src/infrastructure/handlers/authHandler';
 
 describe('authHandler', () => {
   beforeEach(() => {
@@ -39,7 +39,7 @@ describe('authHandler', () => {
       stageVariables: null,
       requestContext: {} as any,
       resource: '',
-    }) as APIGatewayProxyEvent;
+    } as APIGatewayProxyEvent);
 
   const createMockContext = (): Context =>
     ({
@@ -55,7 +55,7 @@ describe('authHandler', () => {
       done: () => {},
       fail: () => {},
       succeed: () => {},
-    }) as Context;
+    } as Context);
 
   it('should successfully authenticate with valid credentials', async () => {
     const requestBody = JSON.stringify({
