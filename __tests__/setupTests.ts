@@ -1,7 +1,7 @@
 // Setup file for Jest tests
 
 // Mock environment variables for all tests
-process.env.AWS_REGION = 'us-east-1';
+process.env.AWS_ACCOUNT_ID = 'us-east-1';
 process.env.COGNITO_USER_POOL_ID = 'us-east-1_testpool';
 // Set up environment variables for tests
 process.env.AWS_REGION = 'us-west-2';
