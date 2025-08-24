@@ -21,7 +21,7 @@ export const createUserHandler: APIGatewayProxyHandler = async (event) => {
 
     const result = await createUserUseCase.execute({ email, password });
 
-    return ResponseMiddleware.handle(result);
+    return ResponseMiddleware.handle(result, 201);
   } catch (err: any) {
     return ErrorMiddleware.handle(err);
   }
